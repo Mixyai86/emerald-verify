@@ -1,0 +1,37 @@
+PČR BOT – ROZDELENIE DISCORD BOTA A OVEROVACIEHO WEBU
+
+SÚBORY
+- bot.js: Discord bot a zabezpečené API na pridelenie overovacej roly.
+- web.js: OAuth2 a obrázková skladačka na overovacej stránke.
+- package.json: závislosti a spúšťacie príkazy.
+
+BOT-HOSTING.NET (spúšťa bot.js)
+Environment premenné:
+  DISCORD_TOKEN = token Discord bota (nikomu ho neposielaj)
+  VERIFY_URL = https://emerald-verify.onrender.com
+  VERIFY_ROLE_ID = 1573028844263186542
+  BOT_API_SECRET = rovnaký nový tajný kľúč ako v Renderi
+  SERVER_PORT = automatická premenná hostingu, ak ju hosting poskytuje
+Startup File: bot.js
+
+RENDER (Start Command: node web.js)
+Environment premenné:
+  CLIENT_ID = Application ID Discord aplikácie
+  CLIENT_SECRET = OAuth2 Client Secret
+  REDIRECT_URI = https://emerald-verify.onrender.com/callback
+  VERIFY_URL = https://emerald-verify.onrender.com
+  BOT_API_URL = verejná HTTPS adresa Bot-Hosting API bez koncového lomítka
+  BOT_API_SECRET = presne rovnaký nový tajný kľúč ako na Bot-Hosting
+
+DISCORD
+- OAuth2 Redirects musí obsahovať presne REDIRECT_URI.
+- Bot musí byť na serveri a mať Manage Roles.
+- Najvyššia rola bota musí byť nad overovacou rolou.
+- Zapni Message Content Intent pre príkaz !verifypanel.
+
+BEZPEČNOSŤ
+Nikdy nezverejňuj DISCORD_TOKEN, CLIENT_SECRET ani BOT_API_SECRET.
+Ak sa tajný kľúč zverejní, vymeň ho na oboch hostingoch.
+
+POZNÁMKA
+Doména emerald-verify.onrender.com je zatiaľ technická adresa webu. Ak ju neskôr zmeníš, aktualizuj VERIFY_URL, REDIRECT_URI, Discord OAuth2 Redirects aj VERIFY_URL v Bot-Hosting.
