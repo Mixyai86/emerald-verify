@@ -1,0 +1,15 @@
+{
+  "name": "pcr-bot-verify",
+  "version": "1.0.0",
+  "private": true,
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "start:web": "node web.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.3",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}
