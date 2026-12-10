@@ -124,17 +124,17 @@ app.post('/api/complete', async (req, res) => {
 function puzzlePage(token) {
   return `<!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ověření člena</title><style>
+<title>PČR BOT – overenie člena</title><style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#ffe4ef,#f7c5dc);font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:18px;color:#672344}
 .card{width:min(100%,470px);background:#fff9fc;border:1px solid #f5b7d0;border-radius:22px;padding:22px;box-shadow:0 12px 35px #a33b6730;text-align:center}
 h1{margin:0 0 8px;color:#c02675}p{line-height:1.5}.board-wrap{display:flex;justify-content:center;margin:18px 0 12px}canvas{width:min(100%,360px);height:auto;touch-action:none;border-radius:12px;border:2px solid #e78bb5;background:#fce7f3}.hint{font-size:14px;color:#92506e}.status{min-height:42px;font-weight:bold;color:#a21caf;margin-top:12px}.btn{border:0;border-radius:12px;background:#d63384;color:white;padding:12px 20px;font-weight:bold;font-size:15px;cursor:pointer}.btn:disabled{opacity:.55}
-</style></head><body><main class="card"><h1>🌸 Ověření člena</h1><p>Přesuň růžový dílek na prázdné místo v obrázku. Můžeš použít myš nebo prst.</p>
+</style></head><body><main class="card"><h1>🛡️ PČR BOT – overenie člena</h1><p>Přesuň růžový dílek na prázdné místo v obrázku. Můžeš použít myš nebo prst.</p>
 <div class="board-wrap"><canvas id="game" width="360" height="470"></canvas></div><div class="hint">Podrž dílek a přetáhni ho do zvýrazněného políčka.</div><div class="status" id="status"></div><button class="btn" id="retry">Nový obrázek</button></main>
 <script>
 const token=${JSON.stringify(token)};const c=document.getElementById('game'),ctx=c.getContext('2d'),statusEl=document.getElementById('status');
 const N=3,S=108,OX=18,OY=18,TRAY_Y=365;let art=document.createElement('canvas'),a=art.getContext('2d'),missing=0,piece=null,drag=false,pos={x:126,y:TRAY_Y},offset={x:0,y:0},done=false;
 art.width=art.height=N*S;
-function makeArt(){let g=a.createLinearGradient(0,0,324,324);g.addColorStop(0,'#f9a8d4');g.addColorStop(1,'#a78bfa');a.fillStyle=g;a.fillRect(0,0,324,324);for(let i=0;i<18;i++){a.fillStyle=['#fff1f7','#fbcfe8','#c4b5fd','#f472b6'][i%4];a.beginPath();a.arc((i*71)%324,(i*113)%324,12+(i*7)%27,0,Math.PI*2);a.fill()}a.fillStyle='#9d174d';a.font='bold 30px Arial';a.textAlign='center';a.fillText('VERIFY',162,172);a.font='16px Arial';a.fillText('EMERALD COMMUNITY',162,198)}
+function makeArt(){let g=a.createLinearGradient(0,0,324,324);g.addColorStop(0,'#f9a8d4');g.addColorStop(1,'#a78bfa');a.fillStyle=g;a.fillRect(0,0,324,324);for(let i=0;i<18;i++){a.fillStyle=['#fff1f7','#fbcfe8','#c4b5fd','#f472b6'][i%4];a.beginPath();a.arc((i*71)%324,(i*113)%324,12+(i*7)%27,0,Math.PI*2);a.fill()}a.fillStyle='#9d174d';a.font='bold 30px Arial';a.textAlign='center';a.fillText('VERIFY',162,172);a.font='16px Arial';a.fillText('PČR BOT',162,198)}
 function draw(){ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#fff7fb';ctx.fillRect(0,0,c.width,c.height);for(let i=0;i<9;i++){let x=OX+(i%3)*S,y=OY+Math.floor(i/3)*S;if(i===missing){ctx.fillStyle='#fce7f3';ctx.fillRect(x,y,S,S);ctx.strokeStyle='#c02675';ctx.lineWidth=3;ctx.setLineDash([7,5]);ctx.strokeRect(x+2,y+2,S-4,S-4);ctx.setLineDash([])}else{ctx.drawImage(art,(i%3)*S,Math.floor(i/3)*S,S,S,x,y,S,S)}}ctx.fillStyle='#a21caf';ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.fillText('PŘESUŇ DÍLEK SEM',180,354);ctx.drawImage(art,(missing%3)*S,Math.floor(missing/3)*S,S,S,pos.x,pos.y,S,S);ctx.strokeStyle='#c02675';ctx.lineWidth=3;ctx.strokeRect(pos.x,pos.y,S,S)}
 function reset(){missing=Math.floor(Math.random()*9);pos={x:126,y:TRAY_Y};done=false;drag=false;statusEl.textContent='';draw()}function point(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}
 c.addEventListener('pointerdown',e=>{if(done)return;let p=point(e);if(p.x>=pos.x&&p.x<=pos.x+S&&p.y>=pos.y&&p.y<=pos.y+S){drag=true;offset={x:p.x-pos.x,y:p.y-pos.y};c.setPointerCapture(e.pointerId)}});
@@ -144,14 +144,5 @@ document.getElementById('retry').addEventListener('click',reset);makeArt();reset
 </script></body></html>`;
 }
 
-app.get('/', (_req, res) => res.send('Emerald Bot verification service is running.'));
-app.listen(PORT, () => console.log(`🌸 Verifikační web běží na portu ${PORT}.`));
-
-client.once('ready', () => {
-  console.log('--------------------------------');
-  console.log(`🌸 ${client.user.tag} je online!`);
-  console.log('🛡️ Verifikační systém je připraven.');
-  console.log('--------------------------------');
-});
-
-client.login(DISCORD_TOKEN);
+app.get('/', (_req, res) => res.send('PČR BOT – ověřovací služba běží.'));
+app.listen(PORT, '0.0.0.0', () => console.log(`PČR BOT – verifikační web běží na portu ${PORT}.`))
