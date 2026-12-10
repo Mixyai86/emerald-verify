@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "start:web": "node web.js"
   },
   "dependencies": {
     "discord.js": "^14.19.3",
